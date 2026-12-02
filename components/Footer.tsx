@@ -1,7 +1,7 @@
 export default function Footer() {
   return (
     <footer className="mt-16 border-t border-bordure bg-surface">
-      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-6 py-6 text-secondaire">
+      <div className="flex w-full flex-wrap items-center justify-between gap-4 px-6 py-6 text-secondaire md:px-8">
         <p>© 2026 Grâce De Dieu Pambe Tchepnou</p>
         <nav aria-label="Informations légales">
           <ul className="flex gap-4">

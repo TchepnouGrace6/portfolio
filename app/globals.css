@@ -1,13 +1,14 @@
 @import "tailwindcss";
 
 @theme {
-  --color-fond: #f8fafc;
+  --color-fond: #d5ddf0;
   --color-surface: #ffffff;
-  --color-encre: #0f172a;
-  --color-secondaire: #475569;
+  --color-encre: #0b1a4a;
+  --color-secondaire: #3f4d69;
   --color-principal: #4f46e5;
   --color-principal-fonce: #3730a3;
-  --color-bordure: #e2e8f0;
+  --color-bordure: #b8c3dc;
+  --color-nuit: #0b1a4a;
 }
 
 @theme inline {
@@ -36,5 +37,43 @@ section[id] {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+}
+
+body {
+  overflow-x: clip;
+}
+
+[data-reveal] {
+  opacity: 0;
+  transition:
+    opacity 1.2s ease,
+    transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+[data-reveal="up"] {
+  transform: translateY(32px);
+}
+[data-reveal="left"] {
+  transform: translateX(-48px);
+}
+[data-reveal="right"] {
+  transform: translateX(48px);
+}
+[data-reveal="zoom"] {
+  transform: scale(0.92);
+}
+
+[data-reveal][data-visible="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
